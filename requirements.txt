@@ -1,0 +1,11 @@
+tensorflow
+pandas
+numpy
+scikit-learn
+yfinance
+newsapi-python
+pandas-ta
+pyyaml
+vectorbt
+vadersentiment
+joblib

@@ -1,0 +1,49 @@
+# Copy this file to config.yml and fill in your API key
+# ----------------------------------------------------
+
+api_keys:
+  newsapi: "YOUR_NEWSAPI_KEY_HERE"
+
+# Tickers to analyze. Add or remove as needed.
+tickers: 
+  - 'AAPL'
+  - 'MSFT'
+  - 'GOOGL'
+  - 'TSLA'
+
+data_params:
+  start_date: '2018-01-01'
+  end_date: '2024-01-01'
+  # For news search, query for the company name OR ticker
+  news_queries:
+    'AAPL': 'Apple OR AAPL'
+    'MSFT': 'Microsoft OR MSFT'
+    'GOOGL': 'Google OR GOOGL OR Alphabet'
+    'TSLA': 'Tesla OR TSLA'
+
+feature_params:
+  # How many past days of data to use for a single prediction
+  window_size: 30
+  # How many days in the future to predict (1 = next day)
+  target_days: 1
+  # Technical indicators
+  ta_rsi_period: 14
+  ta_bbands_period: 20
+  ta_atr_period: 14
+
+model_params:
+  # Date to split training and testing data. MUST be in YYYY-MM-DD format.
+  train_test_split_date: '2023-01-01'
+  epochs: 50
+  batch_size: 32
+  # LSTM model architecture
+  lstm_units: [128, 64]
+  dropout_rate: 0.2
+  early_stopping_patience: 10
+
+backtest_params:
+  # Probability threshold to trigger a BUY signal
+  entry_threshold: 0.55
+  # Probability threshold to trigger a SELL (exit) signal
+  exit_threshold: 0.45
+  initial_cash: 10000
